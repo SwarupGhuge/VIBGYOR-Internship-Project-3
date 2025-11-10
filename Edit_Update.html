@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Employee</title>
+
+    <!-- ==== MODERN, COLORFUL & RESPONSIVE FORM CSS (NO HTML CHANGE) ==== -->
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            color: #2d1b3d;
+        }
+
+        /* ---- Form Card ---- */
+        form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 22px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12),
+                        0 8px 16px rgba(0, 0, 0, 0.08);
+            max-width: 480px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        form:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18);
+        }
+
+        /* ---- Title (Optional) ---- */
+        h1 {
+            text-align: center;
+            color: #5a3f7c;
+            font-size: 1.9rem;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---- Field Groups (p tags) ---- */
+        form > p {
+            margin-bottom: 1.4rem;
+            position: relative;
+        }
+
+        /* ---- Labels ---- */
+        form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #5a3f7c;
+            margin-bottom: 0.45rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        /* ---- Inputs & Selects ---- */
+        form input[type="text"],
+        form input[type="email"],
+        form select {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border: 2px solid #e1e5f2;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: #f8f9ff;
+            color: #2d1b3d;
+            transition: all 0.3s ease;
+        }
+
+        form input:focus,
+        form select:focus {
+            outline: none;
+            border-color: #7c4dff;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.18);
+            transform: scale(1.02);
+        }
+
+        /* ---- Select Dropdown Arrow ---- */
+        form select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236c5ce7'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 12px;
+        }
+
+        /* ---- Submit Button ---- */
+        button {
+            width: 100%;
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: linear-gradient(45deg, #56ab2f, #a8e6a1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(86, 171, 47, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #4c9a2a, #8fd68a);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(86, 171, 47, 0.4);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* ---- Responsive ---- */
+        @media (max-width: 480px) {
+            form { padding: 2rem; border-radius: 18px; }
+            h1 { font-size: 1.7rem; }
+            button { font-size: 1rem; padding: 0.9rem; }
+        }
+    </style>
+    <!-- ============================================================== -->
+</head>
+<body>
+
+    <!-- Optional Title -->
+    <h1>Update Employee</h1>
+
+    <form action="{% url 'functionupdate' range.SrNo %}" method="post">
+        {% csrf_token %}
+
+        <p>
+           <label for="id_First_Name">First Name:</label> 
+           <input type="text" name="First_Name" maxlength="100" required="" id="id_First_Name" value="{{range.First_Name}}">
+        </p>
+
+        <p>
+            <label for="id_Last_Name">Last Name:</label>
+            <input type="text" name="Last_Name" value="{{range.Last_Name}}" maxlength="100" required="" id="id_Last_Name">
+        </p>
+
+        <p>
+            <label for="id_Email">Email:</label>
+            <input type="email" name="Email" maxlength="255" required="" id="id_Email" value="{{range.Email}}">
+        </p>
+
+        <p>
+            <label for="id_Mobile_Number">Mobile Number:</label>
+            <input type="text" name="Mobile_Number" maxlength="12" required="" id="id_Mobile_Number" value="{{range.Mobile_Number}}">
+        </p>
+
+        <p>
+            <label for="id_Role">Role:</label>
+            <select name="Role" required="" id="id_Role">
+            <option value="" selected="">Select Role</option>
+            <option value="Admin" {% if range.Role == 'Admin' %}selected{% endif %}>Admin</option>
+            <option value="Manager" {% if range.Role == 'Manager' %}selected{% endif %}>Manager</option>
+            <option value="Team Leader" {% if range.Role == 'Team_Leader' %}selected{% endif %}>Team Leader</option>
+            <option value="Employee" {% if range.Role == 'Employee' %}selected{% endif %}>Employee</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="id_Department">Department:</label>
+            <select name="Department" required="" id="id_Department">
+            <option value="" selected="">Select Department</option>
+            <option value="Operation" {% if range.Department == 'Operation' %}selected{% endif %}>Operation</option>
+            <option value="Sales" {% if range.Department == 'Sales' %}selected{% endif %}>Sales</option>
+            <option value="Account" {% if range.Department == 'Account' %}selected{% endif %}>Account</option>
+            <option value="IT" {% if range.Department == 'IT' %}selected{% endif %}>IT</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="id_Username">Username:</label>
+            <input type="text" name="Username" maxlength="100" required="" id="id_Username" value="{{range.Username}}">
+        </p>
+
+        <p>
+            <label for="id_Password">Password:</label>
+            <input type="text" name="Password" maxlength="10" required="" id="id_Password" value="{{range.Password}}">
+        </p>
+
+        <button type="submit">Update</button>
+    </form>
+
+</body>
+</html>

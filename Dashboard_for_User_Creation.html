@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Records</title>
+
+    <!-- ==== MODERN, COLORFUL & RESPONSIVE TABLE CSS (NO HTML CHANGE) ==== -->
+    <style>
+        /* ---- Global Reset & Body ---- */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            min-height: 100vh;
+            padding: 2.5rem 1rem;
+            color: #2d3436;
+        }
+
+        /* ---- Page Title (Optional) ---- */
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        /* ---- Table Container with Scroll on Mobile ---- */
+        .table-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            overflow-x: auto;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            background: white;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ---- Table Styling ---- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            font-size: 0.95rem;
+        }
+
+        /* Header Row */
+        th {
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 1.1rem 0.8rem;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.8px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Data Rows */
+        td {
+            padding: 1rem 0.8rem;
+            border-bottom: 1px solid #f1f2f6;
+            transition: background 0.2s;
+        }
+
+        /* Zebra Striping */
+        tr:nth-child(even) {
+            background-color: #f8f9ff;
+        }
+        tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        /* Hover Effect */
+        tr:hover {
+            background: linear-gradient(90deg, #ffeaa7, #fdcb6e);
+            transform: scale(1.005);
+            box-shadow: 0 5px 15px rgba(253, 203, 110, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Action Links */
+        td a {
+            display: inline-block;
+            margin: 0 0.4rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Edit Button - Blue */
+        td a:first-child {
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            color: white;
+        }
+        td a:first-child:hover {
+            background: linear-gradient(45deg, #00a085, #00b7a8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 184, 148, 0.4);
+        }
+
+        /* Delete Button - Red */
+        td a:last-child {
+            background: linear-gradient(45deg, #e17055, #fd79a8);
+            color: white;
+        }
+        td a:last-child:hover {
+            background: linear-gradient(45deg, #d63031, #e84393);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(214, 48, 49, 0.4);
+        }
+
+        /* Responsive Scroll Hint */
+        @media (max-width: 992px) {
+            .table-container::after {
+                content: "Scroll horizontally to view more";
+                display: block;
+                text-align: center;
+                padding: 0.5rem;
+                background: #fff3cd;
+                color: #856404;
+                font-size: 0.85rem;
+                border-top: 1px solid #ffeaa7;
+            }
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            th, td {
+                padding: 0.7rem 0.5rem;
+                font-size: 0.8rem;
+            }
+            td a {
+                padding: 0.35rem 0.7rem;
+                font-size: 0.75rem;
+            }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+    <!-- ============================================================== -->
+</head>
+<body>
+
+    <!-- Optional: Add a title -->
+    <h1>Employee Records</h1>
+
+    <!-- Wrap table in container for scroll & style -->
+    <div class="table-container">
+        <table border="2">
+            <tr>
+                <td>SrNo</td>
+                <td>First Name</td>
+                <td>Last Name</td>
+                <td>Email</td>
+                <td>Mobile Number</td>
+                <td>Role</td>
+                <td>Department</td>
+                <td>Date of Joining</td>
+                <td>Username</td>
+                <td>Password</td>
+                <td>created_at</td>
+                <td>updated_at</td>
+                <td>Action</td>
+            </tr>
+
+            {% for i in range %}
+            <tr>
+                <td>{{i.SrNo}}</td>
+                <td>{{i.First_Name}}</td>
+                <td>{{i.Last_Name}}</td>
+                <td>{{i.Email}}</td>
+                <td>{{i.Mobile_Number}}</td>
+                <td>{{i.Role}}</td>
+                <td>{{i.Department}}</td>
+                <td>{{i.Date_of_Joining}}</td>
+                <td>{{i.Username}}</td>
+                <td>{{i.Password}}</td>
+                <td>{{i.created_at}}</td>
+                <td>{{i.updated_at}}</td>
+                <td>
+                    <a href="{% url 'functionedit' i.SrNo %}">Edit</a>
+                    <a href="{% url 'functiondelete' i.SrNo %}">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>
